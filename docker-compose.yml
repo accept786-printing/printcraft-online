@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: printcraft
+      POSTGRES_USER: printcraft
+      POSTGRES_PASSWORD: change-this-password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+psycopg://printcraft:change-this-password@db:5432/printcraft
+      SECRET_KEY: change-this-to-a-long-random-secret
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: change-this-admin-password
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads:/app/app/static/uploads
+volumes:
+  postgres_data:
+  uploads:
