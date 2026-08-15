@@ -1,19 +1,21 @@
-# PrintCraft Online Production Version
+# PrintCraft Online — Render Ready
 
-This is the production-ready starting point for moving the website from browser storage to a real server/database.
+## Easiest deployment
+1. Upload this repository to GitHub.
+2. In Render choose **New > Blueprint** and select the GitHub repository.
+3. Render reads `render.yaml` and creates the free web service plus free PostgreSQL database.
+4. When prompted for `ADMIN_PASSWORD`, enter a strong password.
+5. Open the generated `onrender.com` URL. Admin is at `/admin`.
 
-## Run locally
-1. Install Docker Desktop.
-2. Copy `.env.example` to `.env` and change all secrets.
-3. Run `docker compose up --build`.
-4. Open `http://localhost:8000`.
-5. Admin: `http://localhost:8000/admin`.
+## Manual Web Service
+If you use **New Web Service** instead of Blueprint, choose Docker, then add:
+- `ADMIN_USERNAME=admin`
+- `ADMIN_PASSWORD=<your strong password>`
+- `SECRET_KEY=<generate a long random secret>`
+- `DATABASE_URL=<the Render Postgres connection string>`
+Set Health Check Path to `/health`.
 
-## Production
-Deploy the Docker container and PostgreSQL database on a VPS/cloud provider, attach your domain, enable HTTPS, and keep the database/uploads on persistent storage.
+The container listens on Render's `PORT` variable (default 10000).
 
-## What is now server-side
-Business settings, products, services, pricing, gallery, orders, social links, SEO and uploaded images are stored in PostgreSQL/server storage instead of localStorage.
-
-## Security
-Change all demo secrets before deployment. Use HTTPS. Do not expose PostgreSQL directly to the internet. Set a strong SECRET_KEY and ADMIN_PASSWORD.
+## Important free-tier note
+Render says Free web services have ephemeral local filesystems, so uploaded files stored only under `/static/uploads` can disappear after restarts/redeploys. Free Render Postgres persists relational data but expires after 30 days. For a serious production site, move uploads to object storage and upgrade hosting/database.
